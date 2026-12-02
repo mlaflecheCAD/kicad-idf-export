@@ -2,8 +2,8 @@
 
 Write **IDF 3.0** (`.emn` board + `.emp` library) from a KiCad `.kicad_pcb` **on the command line**.
 
-KiCad 9 can export IDF only from the PCB Editor (File → Export → IDF). `kicad-cli` has no IDF command, so you can't
-script it. This tool reads the board with KiCad's own `pcbnew` Python module and writes the two IDF files, so the
+KiCad can export IDF only from the PCB Editor (File → Export → IDF). `kicad-cli` has no IDF command (not in 9.0, and
+not in the [10.0 CLI reference](https://docs.kicad.org/10.0/en/cli/cli.html) either), so you can't script it. This tool reads the board with KiCad's own `pcbnew` Python module and writes the two IDF files, so the
 board-to-MCAD step can run in a script, in CI, or inside an AI agent's loop.
 
 It was written for a CubeSat demo: seven boards designed in KiCad and imported into
@@ -14,7 +14,7 @@ board. Every board revision went through the same export and import. It should w
 
 ## Requirements
 
-- KiCad 8 or 9 (tested with **KiCad 9.0.5** on macOS). No other packages.
+- KiCad 9 (tested with **KiCad 9.0.5** on macOS). KiCad 8 and 10 should work but are untested; reports welcome. No other packages.
 - Run it with **the Python that ships with KiCad**, because that one has `pcbnew`:
   - macOS: `/Applications/KiCad/KiCad.app/Contents/Frameworks/Python.framework/Versions/Current/bin/python3`
   - Linux: usually the system `python3` once KiCad is installed from your package manager
