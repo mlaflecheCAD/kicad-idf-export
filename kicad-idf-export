@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Runs kicad_idf_export.py with the Python that ships with KiCad (it provides pcbnew).
+# Override with KICAD_PYTHON=/path/to/python3.
+HERE=$(cd "$(dirname "$0")" && pwd)
+PY="${KICAD_PYTHON:-}"
+if [ -z "$PY" ]; then
+  for c in /Applications/KiCad/KiCad.app/Contents/Frameworks/Python.framework/Versions/Current/bin/python3 \
+           /usr/bin/python3 /usr/local/bin/python3; do
+    if [ -x "$c" ] && "$c" -c "import pcbnew" >/dev/null 2>&1; then PY="$c"; break; fi
+  done
+fi
+[ -n "$PY" ] || { echo "kicad-idf-export: no Python with pcbnew found; set KICAD_PYTHON" >&2; exit 1; }
+# pcbnew prints a harmless wxWidgets assert when loaded without the GUI: filter it out
+"$PY" -I "$HERE/kicad_idf_export.py" "$@" 2> >(grep -v -e "create wxApp" -e "^$" >&2)

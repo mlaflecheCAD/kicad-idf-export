@@ -1,0 +1,34 @@
+# pattern,height_mm,note    (pattern = footprint-name prefix or substring; first match wins; these are NOMINAL
+# package heights for a first pass: replace them with the datasheet maximum for your exact part numbers)
+C_0402,0.55,nominal
+C_0603,0.80,nominal
+C_0805,1.25,nominal
+C_1206,1.60,nominal
+C_1210,2.50,nominal
+R_0402,0.35,nominal
+R_0603,0.50,nominal
+R_0805,0.60,nominal
+R_1206,0.60,nominal
+R_2512,0.60,nominal
+L_0402,0.55,nominal
+L_0603,0.80,nominal
+CP_EIA-3216,1.80,nominal tantalum case A
+D_SOD-123,1.35,nominal
+D_SMA,2.30,nominal
+D_SMC,2.40,nominal
+SOT-23-6,1.45,nominal
+SOT-23-5,1.45,nominal
+SOT-23,1.12,nominal
+SOT-89,1.60,nominal
+SOIC-8,1.75,nominal
+MSOP,1.10,nominal
+VSSOP,1.10,nominal
+TSSOP,1.20,nominal
+HTSSOP,1.20,nominal
+QFN,1.00,nominal
+VQFN,1.00,nominal
+LQFP,1.60,nominal
+Crystal_SMD_3225,0.80,nominal
+PinHeader_1x,8.50,nominal 2.54 mm header above the board
+PinSocket,8.50,nominal
+USB_C,3.30,nominal receptacle
